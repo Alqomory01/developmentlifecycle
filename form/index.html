@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<style>
+        /* universal selector */
+       /* html selector */
+       /* class selector */
+       /* id selector */
+       /* pseudo selector */
+       /* grouping selector */
+        form{
+                display:flex;
+                flex-direction:column;
+                justify-content: center;
+                align-items:start;
+                background-color: aqua;
+                padding:10px 12px;
+                margin:1px;
+
+        }
+        input{
+                width: 300px;
+                height:25px;
+                border-radius: 5px;
+                border:none;
+        }
+</style>
+<body>
+    
+    <!-- HTTP request method - it tells the browser what to perform on a specific resource -->
+     <!--  the method can be either of this five things GET, POST, PUT, PATCH AND DELETE -->
+    <!-- form -->
+     <form method="POST" class="form" action="contact.php">
+
+        <label for="fname">first name</label>
+        <input id="fname" type="text" placeholder="first name">
+        <label for="lname"> Last Name</label>
+        <input id="lname" type="text" placeholder="last name">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="enter your email" name="email">
+
+        <label for="password">password</label>
+        <input id="password" type="password" placeholder="enter your password" name="password">
+
+        <label for=""date> Date of Birth</label>
+        <input id="date" type="date">
+
+        <label for="number">Phone Number</label>
+        <input id="number"  type="number">
+<br>
+<br>
+        <label for="interest"> pick your school of interest</label>
+        <input id="interest" type="checkbox">unilag
+         <input id="interest" type="checkbox">lasu
+          <input id="interest" type="checkbox">Futa
+           <input id="interest" type="checkbox">OAU
+<br>
+<br>
+           <label for="interest"> pick your First Choice</label>
+        <input id="interest" type="radio" name="first">unilag
+         <input id="interest" type="radio" name="first">lasu
+          <input id="interest" type="radio" name="first">Futa
+           <input id="interest" type="radio" name="first">OAU
+        <!-- name in input - to collect data to the database -->
+<br>
+<br>
+        <!-- drop down -->
+         <label>which state are you from</label>
+         <select>
+            
+        <option>Lagos State</option>
+        <option>Ogun State</option>
+        <option>Niger State</option>
+        <option>Imo State</option>
+        <option>River State</option>
+        </select>
+        <br>
+        <input type="reset">
+        <br>
+        <input type = submit>
+
+
+     </form>
+</body>
+</html>

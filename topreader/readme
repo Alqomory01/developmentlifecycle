@@ -1,0 +1,26 @@
+# Add beneficiary by co-author email
+
+## Files
+- lib/api/beneficiaryLookup.ts             -> lib/api/beneficiaryLookup.ts   (browser calls)
+- components/AddBeneficiaryByEmailForm.tsx -> components/ (render instead of AddBeneficiaryForm)
+- lib/beneficiaryAccess.ts                 -> lib/beneficiaryAccess.ts       (Prisma lookup + authorization)
+- app/api/beneficiary/lookup/route.ts      -> app/api/beneficiary/lookup/route.ts
+- app/api/beneficiary/link/route.ts        -> app/api/beneficiary/link/route.ts
+
+## Things to ADAPT before it builds
+1. lib/beneficiaryAccess.ts imports `prisma` from "@/lib/prisma" and `requireSession` from "@/lib/session".
+   Change to your real paths, and make getCaller() match what requireSession() returns.
+2. link/route.ts: createBeneficiaryInBackend() is a stub. Fill it with your backend call.
+
+## How authorization works
+A lookup succeeds only if ALL are true: target is an AUTHOR user with that email, is not the caller,
+is listed as a co-author on a book where the caller is the primary author, and has verified bank info.
+Otherwise the response is an empty list (same as "no such user").
+The link route re-checks everything and resolves the real account on the server, so the full
+account number never reaches the browser.
+
+## Known gaps
+- AuthorBankInfo is one row per user, so a co-author has at most one account to pick.
+- No co-author approval step: the schema has no approval table. Being listed as a co-author on the
+  lead author's book is the only consent signal. Add a model if you want explicit approval.
+- Rate-limit the lookup route.
